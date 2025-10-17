@@ -1,0 +1,63 @@
+<archetype-descriptor
+    xmlns="https://maven.apache.org/plugins/maven-archetype-plugin/archetype-descriptor/1.1.0"
+    name="multi-module-archetype">
+
+  <requiredProperties>
+    <requiredProperty key="groupId"/>
+    <requiredProperty key="artifactId"/>
+    <requiredProperty key="version" default="1.0-SNAPSHOT"/>
+    <requiredProperty key="package" default="com.example.app"/>
+    <requiredProperty key="author" default="Unknown"/>
+  </requiredProperties>
+
+  <!-- Parent project files -->
+  <fileSets>
+    <fileSet>
+      <directory>.</directory>
+      <includes>
+        <include>pom.xml</include>
+        <include>README.md</include>
+      </includes>
+      <filtered>true</filtered>
+    </fileSet>
+
+    <!-- API module -->
+    <fileSet>
+      <directory>__rootArtifactId__-api</directory>
+      <includes>
+        <include>pom.xml</include>
+        <include>src/main/java/**</include>
+        <include>src/main/resources/**</include>
+        <include>src/test/java/**</include>
+        <include>src/test/resources/**</include>
+      </includes>
+      <filtered>true</filtered>
+    </fileSet>
+
+    <!-- CORE module -->
+    <fileSet>
+      <directory>__rootArtifactId__-core</directory>
+      <includes>
+        <include>pom.xml</include>
+        <include>src/main/java/**</include>
+        <include>src/main/resources/**</include>
+        <include>src/test/java/**</include>
+        <include>src/test/resources/**</include>
+      </includes>
+      <filtered>true</filtered>
+    </fileSet>
+
+    <!-- APP module -->
+    <fileSet>
+      <directory>__rootArtifactId__-app</directory>
+      <includes>
+        <include>pom.xml</include>
+        <include>src/main/java/**</include>
+        <include>src/main/resources/**</include>
+        <include>src/test/java/**</include>
+        <include>src/test/resources/**</include>
+      </includes>
+      <filtered>true</filtered>
+    </fileSet>
+  </fileSets>
+</archetype-descriptor>
